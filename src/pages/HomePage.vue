@@ -21,6 +21,11 @@ import { nav } from '../data/nav'
         >bluesky</a>
         where i also post, i guess
       </p>
+        <a
+          href="https://gumiandco.com/"
+          target="_blank"
+          rel="noopener"
+        >blahaj</a>
       <p>
         <a class="inline nostalgic" href="https://old.ehis.gay" target="_blank" rel="noopener">
           Feel nostalgic?
