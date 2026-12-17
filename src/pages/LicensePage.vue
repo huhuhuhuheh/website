@@ -97,7 +97,7 @@ function toggle(pkg) {
     <BracketNav :items="nav" />
 
     <p class="terms-hint">
-      If you are here to read the terms of service &amp; Privacy Policy,
+      If you are here to read the terms of service &amp; Privacy Policy of my services,
       <RouterLink to="/terms">go here!</RouterLink>
     </p>
 
