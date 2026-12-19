@@ -115,9 +115,9 @@ function toggle(pkg) {
     <div class="panel">
       <h2>this only covers the code</h2>
       <p>
-        the license only applies to this code, see the
-        <a href="https://github.com/huhuhuhuheh/website/blob/master/NOTICE.md" target="_blank" rel="noopener">NOTICE</a>.
-        any of the following, but not limited to:
+        the license only applies to this code, as same as the
+        <a href="https://github.com/huhuhuhuheh/website/blob/master/NOTICE.md" target="_blank" rel="noopener">NOTICE file</a>,
+        any of the following but not limited to:
       </p>
       <ul>
         <li v-for="item in assets" :key="item">{{ item }}</li>
@@ -133,6 +133,10 @@ function toggle(pkg) {
         published works referenced rather than reproduced wholesale, and no effect on the market
         for the original). valid takedown notices under the DMCA, 17 U.S.C. § 512, will be honored
         promptly. all rights remain with their respective owners.
+      </p>
+      <p class="dmca">
+        If you are an bot/lawyer for about Eh's New Tab's stuff used,
+        <RouterLink to="/ehnewtab#dmca">see here!</RouterLink>
       </p>
     </div>
 

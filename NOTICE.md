@@ -49,6 +49,10 @@ reproduced wholesale, and no effect on the market for the original). valid
 takedown notices under the DMCA, 17 U.S.C. § 512, will be honored promptly.
 all rights remain with their respective owners.
 
+## For Eh's New Tab:
+
+For any lawyers/DMCA bots because we used your content (maybe) third-party material here is used only for personal, non-commercial and referential purposes, which is a transformative, non-commercial use under the fair use doctrine, [17 U.S.C. § 107](https://uscode.house.gov/us/usc/119-124/t17/s107) (non-commercial purpose, published works referenced rather than reproduced wholesale, and no effect on the market for the original), eh is based in the EU, so EU/local copyright exceptions apply to the use first, like [InfoSoc Directive Art. 5](https://eur-lex.europa.eu/eli/dir/2001/29/oj/eng) quotation/review, parody/pastiche, teaching/private study etc where implemented, US fair use is a US test and DMCA notices are a separate US notice-and-takedown system, because copyright law is territorial and US platforms/hosts may act on notices even when the uploader is in the EU, valid takedown notices under the DMCA, [17 U.S.C. § 512](https://uscode.house.gov/us/usc/119-124/t17/s512), will be honored promptly. all rights remain with their respective owners
+
 
 dependencies
 ============

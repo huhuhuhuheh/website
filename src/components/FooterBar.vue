@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { ErrorCat, setErrorCat } from '../lib/ErrorCat'
+import { SnowActive, setSnowForever } from '../lib/snow'
 
 const route = useRoute()
 const open = ref(false)
@@ -23,20 +24,32 @@ function toggleCat() {
 function onToggle(event) {
   setErrorCat(event.target.checked)
 }
+
+function onSnowToggle(event) {
+  setSnowForever(event.target.checked)
+}
+
 </script>
 
 <template>
   <footer class="footer">
-    <button
-      class="cat"
-      :class="{ 'is-link': isRoot }"
-      type="button"
-      aria-label="cat"
-      :aria-expanded="open"
-      @click="toggleCat"
-    >
-      🐈
-    </button>
+    <span class="footer-left">
+      <button
+        class="cat"
+        :class="{ 'is-link': isRoot }"
+        type="button"
+        aria-label="cat"
+        :aria-expanded="open"
+        @click="toggleCat"
+      >
+        🐈
+      </button>
+
+      <label class="snow-toggle" aria-label="snow forever">
+        <input type="checkbox" :checked="SnowActive" @change="onSnowToggle" />
+        <span class="snow-toggle-icon" aria-hidden="true">❄</span>
+      </label>
+    </span>
 
     <div v-if="open && isRoot" class="cat-pop">
       <label class="cat-opt">
@@ -86,6 +99,12 @@ function onToggle(event) {
   color: var(--text-muted);
 }
 
+.footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .cat {
   padding: 0;
   border: 0;
@@ -104,6 +123,32 @@ function onToggle(event) {
 .cat.is-link:focus-visible {
   color: var(--pink);
   outline: none;
+}
+
+.snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.snow-toggle:hover,
+.snow-toggle:focus-within {
+  color: var(--pink);
+}
+
+.snow-toggle input {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0;
+  accent-color: var(--pink-mid);
+  cursor: pointer;
+}
+
+.snow-toggle-icon {
+  color: var(--text-muted);
 }
 
 .cat-pop {
@@ -133,6 +178,7 @@ function onToggle(event) {
 .links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 

@@ -422,6 +422,50 @@ export const discordEmbeds = {
     ]
   },
 
+  '/contact': {
+    accentColor: PINK,
+    og: {
+      title: 'contact',
+      description: 'email, support server, data requests, staff and ban appeal links in one place!',
+      image: LOGO
+    },
+    components: [
+      {
+        type: 9,
+        components: [
+          {
+            type: 10,
+            content: `## [contact](${SITE}/contact)\nemail, support server, data requests, staff and ban appeal links in one place!`
+          }
+        ],
+        accessory: { type: 11, media: { url: LOGO } }
+      },
+      { type: 14, spacing: 1 },
+      {
+        type: 10,
+        content:
+          "**EMAILS:**\n`me@ehis.gay` for private stuff, `extensions@ehis.gay` for extension support, `abusereports@ehis.gay` for legal/DMCA and other stuff"
+      },
+      { type: 14, spacing: 1 },
+      {
+        type: 1,
+        components: [
+          linkButton('mailto:me@ehis.gay', 'Email me'),
+          linkButton('mailto:extensions@ehis.gay', 'Extension support'),
+          linkButton('mailto:abusereports@ehis.gay', 'Legal / DMCA'),
+        ]
+      },
+      {
+        type: 1,
+        components: [
+          linkButton(`${SITE}/contact`, 'Open contact page'),
+          linkButton('https://plots.ehis.gay/staffapply', 'Staff apply'),
+          linkButton('https://plots.ehis.gay/appeal', 'Ban appeal')
+        ]
+      }
+    ]
+  },
+
   '*': {
     accentColor: PINK_MID,
     og: {

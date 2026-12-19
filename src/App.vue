@@ -1,8 +1,12 @@
 <script setup>
+import { onMounted } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import FooterBar from './components/FooterBar.vue'
+import { initSnow } from './lib/snow'
 
 const route = useRoute()
+
+onMounted(initSnow)
 </script>
 
 <template>

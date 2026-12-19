@@ -5,5 +5,5 @@ export const nav = [
   { label: 'Editor', to: '/editor' },
   { label: 'Wallpapers & Others', to: '/wallpapers' },
   { label: 'Donate!', to: '/donate' },
-  { label: 'Contact', href: 'mailto:me@ehis.gay' }
+  { label: 'Contact', to: '/contact' }
 ]

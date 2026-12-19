@@ -312,6 +312,23 @@ onBeforeUnmount(() => {
         Eh's New Tab instead offers a doodle system (similar to Google's doodles, but our own) so
         your new tab can get stupid, silly, and random seasonal doodles that show up on their own!
       </p>
+
+      <p id="dmca" class="dmca">
+        Hi! for any lawyers/DMCA bots because we used your content (maybe) third-party material here
+        is used only for personal, non-commercial and referential purposes, which is a transformative,
+        non-commercial use under the fair use doctrine,
+        <a href="https://uscode.house.gov/us/usc/119-124/t17/s107" target="_blank" rel="noopener">17 U.S.C. § 107</a>
+        (non-commercial purpose, published works referenced rather than reproduced wholesale, and no
+        effect on the market for the original), eh is based in the EU, so EU/local copyright
+        exceptions apply to the use first, like
+        <a href="https://eur-lex.europa.eu/eli/dir/2001/29/oj/eng" target="_blank" rel="noopener">InfoSoc Directive Art. 5</a>
+        quotation/review, parody/pastiche, teaching/private study etc where implemented, US fair use
+        is a US test and DMCA notices are a separate US notice-and-takedown system, because copyright
+        law is territorial and US platforms/hosts may act on notices even when the uploader is in the
+        EU, valid takedown notices under the DMCA,
+        <a href="https://uscode.house.gov/us/usc/119-124/t17/s512" target="_blank" rel="noopener">17 U.S.C. § 512</a>,
+        will be honored promptly. all rights remain with their respective owners.
+      </p>
     </div>
 
     <div class="panel faq">
@@ -402,6 +419,84 @@ onBeforeUnmount(() => {
             and sideload it yourself from the extensions panel, however it needs you to have
             Developer Mode on and to have it somewhere!
           </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          it says it is "Available on Firefox for Android" but i don't see the new tab, what is this, a scam??
+        </summary>
+        <div class="faq-body">
+          <p>
+            Firefox for Android has not added the APIs needed for new tab extensions to replace the
+            new tab yet, but the extension is still there if you go to your 3-dot menu --> Extensions
+          </p>
+
+          <img
+            class="faq-shot"
+            src="/src/img/addon/ehnewtab/extensionspanel.png"
+            alt="Firefox Android 3-dot menu with the Extensions button"
+            loading="lazy"
+          />
+
+          <p>
+            Then click on the extension and click on <strong>Settings</strong>, which opens the new
+            tab
+          </p>
+
+          <img
+            class="faq-shot"
+            src="/src/img/addon/ehnewtab/clicksettings.png"
+            alt="Clicking Settings on Eh's New Tab in Firefox Android"
+            loading="lazy"
+          />
+
+          <p>
+            If you really want to set it as the default new tab, for now you might need to use
+            <a href="https://github.com/fork-maintainers/iceraven-browser" target="_blank" rel="noopener">Iceraven</a>
+          </p>
+
+          <p>
+            Open the 3-dot menu --> Extensions --> click the extension and click on Settings, then copy
+            the URL of the new tab.
+          </p>
+
+          <img
+            class="faq-shot"
+            src="/src/img/addon/ehnewtab/getURL.png"
+            alt="Eh's New Tab URL address"
+            loading="lazy"
+          />
+
+          <p>Then again open the 3-dot menu --> Settings</p>
+
+          <img
+            class="faq-shot"
+            src="/src/img/addon/ehnewtab/gosettings.png"
+            alt="Opening Iceraven settings from the 3-dot menu"
+            loading="lazy"
+          />
+
+          <p>Then go to Homepage below Tabs, then change it as follows:</p>
+
+          <ol>
+            <li>
+              In <strong>Change homepage</strong>, set it as <strong>Custom Homepage</strong>, click
+              the URL below it (by default DuckDuckGo), then paste the URL of the new tab and save it
+            </li>
+            <li>
+              In <strong>Opening screen</strong>, set it to <strong>Homepage</strong>
+            </li>
+          </ol>
+
+          <img
+            class="faq-shot"
+            src="/src/img/addon/ehnewtab/customhomepage.png"
+            alt="Iceraven custom homepage set to the Eh's New Tab URL"
+            loading="lazy"
+          />
+
+          <p>Then when you open a new tab, the extension will load! Then you did it!!!</p>
         </div>
       </details>
     </div>
@@ -602,6 +697,11 @@ onBeforeUnmount(() => {
   margin-top: 0.5rem;
 }
 
+.dmca {
+  color: var(--pink-mid);
+  font-size: 0.72rem;
+}
+
 .faq {
   text-align: left;
 }
@@ -663,8 +763,23 @@ onBeforeUnmount(() => {
   background: var(--bg-alt);
 }
 
+.faq-body img.faq-shot {
+  width: min(100%, 260px);
+  max-width: 260px;
+}
+
 .faq-body p {
   margin: 0;
+}
+
+.faq-body ol {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.faq-body li {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .compare {

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
+import ContactPage from './pages/ContactPage.vue'
 import StuffPage from './pages/StuffPage.vue'
 import MarkdownEditor from './pages/MarkdownEditor.vue'
 import WallpapersPage from './pages/WallpapersPage.vue'
@@ -13,6 +14,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: HomePage },
+    { path: '/contact', name: 'contact', component: ContactPage },
     { path: '/stuff', name: 'stuff', component: StuffPage },
     { path: '/editor', name: 'editor', component: MarkdownEditor },
     { path: '/wallpapers', name: 'wallpapers', component: WallpapersPage },
