@@ -5,7 +5,7 @@ import { nav } from '../data/nav'
 import { legalServices } from '../data/legal'
 
 function isExternal(link) {
-  return typeof link.href === 'string' && link.href.startsWith('http')
+  return typeof link?.href === 'string' && link.href.startsWith('http')
 }
 </script>
 
@@ -24,25 +24,29 @@ function isExternal(link) {
         <li v-for="service in legalServices" :key="service.name">
           <span class="service-name">{{ service.name }}:</span>
 
-          <a
-            v-if="isExternal(service.terms)"
-            class="legal-link"
-            :href="service.terms.href"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ service.terms.label }}
-            <svg class="external" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 3h7v7" />
-              <path d="M10 14 21 3" />
-              <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-            </svg>
-          </a>
-          <RouterLink v-else class="legal-link" :to="service.terms.to">
-            {{ service.terms.label }}
-          </RouterLink>
+          <template v-if="service.terms">
+            <a
+              v-if="isExternal(service.terms)"
+              class="legal-link"
+              :href="service.terms.href"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ service.terms.label }}
+              <svg class="external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3h7v7" />
+                <path d="M10 14 21 3" />
+                <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+              </svg>
+            </a>
+            <RouterLink v-else class="legal-link" :to="service.terms.to">
+              {{ service.terms.label }}
+            </RouterLink>
+          </template>
 
-          <span class="sep">/</span>
+          <template v-if="service.terms && service.privacy">
+            <span class="sep">/</span>
+          </template>
 
           <a
             v-if="isExternal(service.privacy)"

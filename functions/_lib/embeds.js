@@ -422,6 +422,36 @@ export const discordEmbeds = {
     ]
   },
 
+  '/arewescanyet': {
+    accentColor: PINK_MID,
+    og: {
+      title: 'Are you a human or are you a bot?',
+      description: 'Are you a human or are you a bot?',
+      image: LOGO
+    },
+    components: [
+      {
+        type: 9,
+        components: [
+          {
+            type: 10,
+            content: `## [Are you a human or are you a bot?](${SITE}/arewescanyet)\nAre you a human or are you a bot?`
+          }
+        ],
+        accessory: { type: 11, media: { url: LOGO } }
+      },
+      { type: 14, spacing: 1 },
+      {
+        type: 1,
+        components: [
+          linkButton(`${SITE}/arewescanyet`, 'Scan me'),
+          linkButton(`${SITE}/legal/arewescanyet/privacy`, 'Privacy'),
+          linkButton(`${SITE}/terms`, 'Terms')
+        ]
+      }
+    ]
+  },
+
   '/contact': {
     accentColor: PINK,
     og: {

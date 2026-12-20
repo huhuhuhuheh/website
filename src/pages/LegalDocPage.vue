@@ -6,7 +6,8 @@ import { nav } from '../data/nav'
 
 const docs = {
   'api-tos': { title: 'api.ehis.gay terms', file: '/legal/api/tos.txt' },
-  'api-privacy': { title: 'api.ehis.gay privacy', file: '/legal/api/privacy.txt' }
+  'api-privacy': { title: 'api.ehis.gay privacy', file: '/legal/api/privacy.txt' },
+  'arewescanyet-privacy': { title: 'arewescanyet privacy', file: '/legal/arewescanyet/privacy.txt' }
 }
 
 const route = useRoute()
@@ -14,6 +15,22 @@ const doc = computed(() => docs[route.meta.doc] || null)
 
 const state = ref('loading')
 const blocks = ref([])
+
+function inline(text) {
+  const parts = []
+  const regex = /`([^`]+)`/g
+  let last = 0
+  let match
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > last) parts.push({ type: 'text', text: text.slice(last, match.index) })
+    parts.push({ type: 'code', text: match[1] })
+    last = regex.lastIndex
+  }
+
+  if (last < text.length) parts.push({ type: 'text', text: text.slice(last) })
+  return parts
+}
 
 function parse(text) {
   const out = []
@@ -94,10 +111,25 @@ onMounted(load)
 
       <template v-else>
         <template v-for="(block, index) in blocks" :key="index">
-          <h2 v-if="block.type === 'h2'">{{ block.text }}</h2>
-          <p v-else-if="block.type === 'p'">{{ block.text }}</p>
+          <h2 v-if="block.type === 'h2'">
+            <template v-for="(part, partIndex) in inline(block.text)" :key="partIndex">
+              <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+              <template v-else>{{ part.text }}</template>
+            </template>
+          </h2>
+          <p v-else-if="block.type === 'p'">
+            <template v-for="(part, partIndex) in inline(block.text)" :key="partIndex">
+              <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+              <template v-else>{{ part.text }}</template>
+            </template>
+          </p>
           <ul v-else-if="block.type === 'ul'">
-            <li v-for="item in block.items" :key="item">{{ item }}</li>
+            <li v-for="(item, itemIndex) in block.items" :key="itemIndex">
+              <template v-for="(part, partIndex) in inline(item)" :key="partIndex">
+                <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+                <template v-else>{{ part.text }}</template>
+              </template>
+            </li>
           </ul>
         </template>
       </template>
@@ -141,5 +173,16 @@ onMounted(load)
 
 .back a {
   color: var(--pink);
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--blue);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.25rem;
+  overflow-wrap: anywhere;
 }
 </style>

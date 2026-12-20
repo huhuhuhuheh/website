@@ -1,0 +1,20 @@
+The purpose of the arewescanyet page is to test whether you are well tracked, or if you look like a human or a bot, for some reason
+
+However, this is for testing and not meant to be taken seriously as a security thing
+
+## What we read
+
+- We only read the signals your browser already gives, like user-agent, webdriver flag, languages/platform/touch, DNT/GPC, and window size and it is handled locally in your browser
+
+## Network signal
+
+- When we test the network signal we send a request to `/api/arewescanyet` and it only returns a label for that signal, No IP address, country, city, or ASN is shown or stored by this page (because it's a static site, it doesn't even have databases!)
+
+## We will not add and not ask for
+
+- Accounts
+- Analytics/ads/tracking/selling/sharing
+
+If a website similar to ours says otherwise or lies about it, it's probably a scam, but who knows!
+
+Anything about this page: me@ehis.gay

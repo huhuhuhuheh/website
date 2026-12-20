@@ -8,6 +8,7 @@ import DownloadsPage from './pages/DownloadsPage.vue'
 import DonatePage from './pages/DonatePage.vue'
 import EhNewTabPage from './pages/EhNewTabPage.vue'
 import SantaHatPage from './pages/SantaHatPage.vue'
+import AreWeScanYetPage from './pages/AreWeScanYetPage.vue'
 import ErrorPage from './pages/ErrorPage.vue'
 
 export const router = createRouter({
@@ -22,6 +23,7 @@ export const router = createRouter({
     { path: '/donate', name: 'donate', component: DonatePage },
     { path: '/ehnewtab', name: 'ehnewtab', component: EhNewTabPage },
     { path: '/santa-hat-pfp', name: 'santa-hat-pfp', component: SantaHatPage },
+    { path: '/arewescanyet', name: 'are-we-scan-yet', component: AreWeScanYetPage },
     { path: '/license', name: 'license', component: () => import('./pages/LicensePage.vue') },
     { path: '/terms', name: 'terms', component: () => import('./pages/TermsPage.vue') },
     {
@@ -35,6 +37,12 @@ export const router = createRouter({
       name: 'legal-api-privacy',
       component: () => import('./pages/LegalDocPage.vue'),
       meta: { doc: 'api-privacy' }
+    },
+    {
+      path: '/legal/arewescanyet/privacy',
+      name: 'legal-arewescanyet-privacy',
+      component: () => import('./pages/LegalDocPage.vue'),
+      meta: { doc: 'arewescanyet-privacy' }
     },
     { path: '/:pathMatch(.*)*', name: 'error', component: ErrorPage, props: { code: 404 } }
   ],
