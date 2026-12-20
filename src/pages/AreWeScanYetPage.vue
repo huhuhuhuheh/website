@@ -140,7 +140,7 @@ onMounted(scan)
     <p class="notes">This is handled on your browser locally and we swear we are not doing anything weird about it, see <RouterLink to="/legal/arewescanyet/privacy">here</RouterLink> for the privacy</p>
 
     <div class="panel result">
-      <p class="eyebrow">We think your a...</p>
+      <p class="eyebrow">We think you're a...</p>
       <p class="verdict" :class="{ bot: verdict === 'Bot', maybe: verdict === 'Bot-ish', human: verdict === 'Human' }">
         {{ verdict }}
       </p>
