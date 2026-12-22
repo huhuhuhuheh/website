@@ -7,7 +7,8 @@ import { nav } from '../data/nav'
 const docs = {
   'api-tos': { title: 'api.ehis.gay terms', file: '/legal/api/tos.txt' },
   'api-privacy': { title: 'api.ehis.gay privacy', file: '/legal/api/privacy.txt' },
-  'arewescanyet-privacy': { title: 'arewescanyet privacy', file: '/legal/arewescanyet/privacy.txt' }
+  'arewescanyet-privacy': { title: 'arewescanyet privacy', file: '/legal/arewescanyet/privacy.txt' },
+  'daily-menu-panoramas-privacy': { title: 'Daily Menu Panoramas privacy', file: '/legal/daily-menu-panoramas/privacy.txt' }
 }
 
 const route = useRoute()

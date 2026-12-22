@@ -44,6 +44,12 @@ export const router = createRouter({
       component: () => import('./pages/LegalDocPage.vue'),
       meta: { doc: 'arewescanyet-privacy' }
     },
+    {
+      path: '/legal/daily-menu-panoramas/privacy',
+      name: 'legal-daily-menu-panoramas-privacy',
+      component: () => import('./pages/LegalDocPage.vue'),
+      meta: { doc: 'daily-menu-panoramas-privacy' }
+    },
     { path: '/:pathMatch(.*)*', name: 'error', component: ErrorPage, props: { code: 404 } }
   ],
   scrollBehavior(to) {

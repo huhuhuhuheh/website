@@ -17,5 +17,9 @@ export const legalServices = [
     name: 'JustPlots',
     terms: { label: 'rules', href: 'https://plots.ehis.gay/rules' },
     privacy: { label: 'privacy', href: 'https://plots.ehis.gay/privacy' }
+  },
+  {
+    name: 'Daily Menu Panoramas',
+    privacy: { label: 'privacy', to: '/legal/daily-menu-panoramas/privacy' }
   }
 ]
