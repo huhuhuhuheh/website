@@ -19,13 +19,14 @@ const blocks = ref([])
 
 function inline(text) {
   const parts = []
-  const regex = /`([^`]+)`/g
+  const regex = /`([^`]+)`|\*\*([^*]+)\*\*/g
   let last = 0
   let match
 
   while ((match = regex.exec(text)) !== null) {
     if (match.index > last) parts.push({ type: 'text', text: text.slice(last, match.index) })
-    parts.push({ type: 'code', text: match[1] })
+    if (match[1] !== undefined) parts.push({ type: 'code', text: match[1] })
+    else parts.push({ type: 'bold', text: match[2] })
     last = regex.lastIndex
   }
 
@@ -115,12 +116,14 @@ onMounted(load)
           <h2 v-if="block.type === 'h2'">
             <template v-for="(part, partIndex) in inline(block.text)" :key="partIndex">
               <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+              <strong v-else-if="part.type === 'bold'">{{ part.text }}</strong>
               <template v-else>{{ part.text }}</template>
             </template>
           </h2>
           <p v-else-if="block.type === 'p'">
             <template v-for="(part, partIndex) in inline(block.text)" :key="partIndex">
               <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+              <strong v-else-if="part.type === 'bold'">{{ part.text }}</strong>
               <template v-else>{{ part.text }}</template>
             </template>
           </p>
@@ -128,6 +131,7 @@ onMounted(load)
             <li v-for="(item, itemIndex) in block.items" :key="itemIndex">
               <template v-for="(part, partIndex) in inline(item)" :key="partIndex">
                 <code v-if="part.type === 'code'" class="inline-code">{{ part.text }}</code>
+                <strong v-else-if="part.type === 'bold'">{{ part.text }}</strong>
                 <template v-else>{{ part.text }}</template>
               </template>
             </li>
